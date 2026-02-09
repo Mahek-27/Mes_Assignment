@@ -1,0 +1,31 @@
+MOV 50H, #06H    
+MOV 51H, #12H    
+
+MOV R0, 50H
+MOV R1, 51H
+
+LOOP:
+MOV A, R0
+JZ A_ZERO        
+
+MOV A, R1
+JZ B_ZERO        
+
+DEC R0
+DEC R1
+SJMP LOOP
+
+A_ZERO:
+MOV A, R1
+JZ EQUAL
+MOV 60H, #0FFH   
+SJMP END
+
+B_ZERO:
+MOV 60H, #01H    
+SJMP END
+
+EQUAL:
+MOV 60H, #00H     
+
+END:

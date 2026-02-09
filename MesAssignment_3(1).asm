@@ -1,0 +1,2 @@
+MOV A, 30H
+END
